@@ -482,3 +482,5 @@ $RECYCLE.BIN/
 *.swp
 API/appsettings.json
 API/reactivies.db
+API/reactivies.db-shm
+API/reactivies.db-wal
