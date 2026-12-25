@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.9",
+    "@tanstack/react-query-devtools": "^5.108.9"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}

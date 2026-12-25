@@ -1,1 +1,4 @@
-{}
+{
+    "js/ts.tsdk.path": "/home/duykhuowng/Documents/dotnet_projects/Reactivites/client/node_modules/typescript/lib",
+    "js/ts.tsdk.promptToUseWorkspaceVersion": true
+}
