@@ -2,8 +2,8 @@ import { createBrowserRouter } from "react-router";
 import App from "../layout/App";
 import ActivityDashboard from "../../features/activities/dashboard/ActivityDashboard";
 import ActivityForm from "../../features/activities/form/ActivityForm";
-import HomePage from "../../features/home/HomPage";
-import ActivityDetails from "../../features/activities/details/ActivityDetails";
+import HomePage from "../../features/home/HomePage";
+import ActivityDetailsPage from "../../features/activities/details/ActivityDetailsPage";
 
 
 export const router = createBrowserRouter([
@@ -13,7 +13,7 @@ export const router = createBrowserRouter([
         children: [
             { path: '', element: <HomePage /> },
             { path: 'activities', element: <ActivityDashboard /> },
-            { path: 'activities/:id', element: <ActivityDetails /> },
+            { path: 'activities/:id', element: <ActivityDetailsPage /> },
             { path: 'createActivity', element: <ActivityForm key='create' /> },
             { path: 'manage/:id', element: <ActivityForm /> },
         ]

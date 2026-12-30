@@ -1,20 +1,17 @@
-import { Box, Typography } from "@mui/material";
-import ActivityCard from "./ActivityCard";
-import { useActivities } from "../../../lib/hooks/useActivities";
+import { Grid } from "@mui/material";
+import ActivityList from "./ActivityList";
+import ActivityFilters from "./ActivityFilters";
 
-export default function ActivityList() {
-     const {activities, isPending} = useActivities();
 
-     if (!activities || isPending) return <Typography>Loading...</Typography>
-     
+export default function ActivityDashboard() {
     return (
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-            {activities.map(activity => (
-                <ActivityCard 
-                    key={activity.id} 
-                    activity={activity} 
-                />
-            ))}
-        </Box>
+        <Grid container spacing={3}>
+            <Grid size={8}>
+                <ActivityList />
+            </Grid>
+            <Grid size={4}>
+                <ActivityFilters />
+            </Grid>
+        </Grid>
     )
 }
