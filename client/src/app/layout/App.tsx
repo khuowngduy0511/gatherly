@@ -1,51 +1,18 @@
-import { Box, Container, CssBaseline, Typography } from "@mui/material";
-import { useState } from "react";
+import { Box, Container, CssBaseline } from "@mui/material";
+
+import { Outlet } from "react-router";
 import NavBar from "./Navbar";
-import ActivityDashboard from "../../features/activities/dashboard/ActivityDashboard";
-import { useActivities } from "../../lib/hooks/useActivities";
 
 function App() {
-    const [selectedActivity, setSelectedActivity] = useState<Activity | undefined>();
-    const [editMode, setEditMode] = useState(false);
-    const { activities, isPending } = useActivities();
-
-    const handleSelectActivity = (id: string) => {
-        setSelectedActivity(activities?.find(activity => activity.id === id));
-    };
-
-    const handleCancelSelect = () => setSelectedActivity(undefined);
-
-    const handleOpenForm = (id?: string) => {
-        if (id) handleSelectActivity(id);
-        else handleCancelSelect();
-
-        setEditMode(true);
-    };
-
-    const handleFormClose = () => setEditMode(false);
-
-    return (
-        <Box sx={{ bgcolor: "#eeeeee", minHeight: "100vh" }}>
-            <CssBaseline />
-            <NavBar openForm={handleOpenForm} />
-
-            <Container maxWidth={false} sx={{ mt: 3, px: { xs: 2, md: 3 } }}>
-                {!activities || isPending ? (
-                    <Typography>Loading...</Typography>
-                ) : (
-                    <ActivityDashboard
-                        activities={activities}
-                        selectedActivity={selectedActivity}
-                        selectActivity={handleSelectActivity}
-                        cancelSelect={handleCancelSelect}
-                        editMode={editMode}
-                        openForm={handleOpenForm}
-                        closeForm={handleFormClose}
-                    />
-                )}
-            </Container>
-        </Box>
-    );
+  return (
+    <Box sx={{ bgcolor: '#eeeeee', minHeight: '100vh' }}>
+      <CssBaseline />
+      <NavBar />
+      <Container maxWidth='xl' sx={{ mt: 3 }}>
+        <Outlet />
+      </Container>
+    </Box>
+  )
 }
 
-export default App;
+export default App
